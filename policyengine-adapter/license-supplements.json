@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "licenses": [
+    {
+      "name": "pyvis",
+      "version": "0.3.2",
+      "file": "third-party-licenses/pyvis-0.3.2.txt",
+      "source": {
+        "kind": "upstream-source",
+        "url": "https://raw.githubusercontent.com/WestHealth/pyvis/ccb7ce745ee4159ce45eac70b9848ab965fc0906/LICENSE_BSD.txt",
+        "tag": "v0.3.2",
+        "commit": "ccb7ce745ee4159ce45eac70b9848ab965fc0906",
+        "sha256": "295e9ef50d142d9576117156755c6c82a78c16848cdf187efd4d924dcf7153e3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+**
+!policyengine-adapter/
+!policyengine-adapter/requirements.txt
+!policyengine-adapter/requirements.lock.txt
+!policyengine-adapter/LICENSE
+!policyengine-adapter/NOTICE.md
+!policyengine-adapter/THIRD_PARTY_NOTICES.txt
+!policyengine-adapter/app/
+!policyengine-adapter/app/*.py
+!python-service-runtime/
+!python-service-runtime/service_security.py

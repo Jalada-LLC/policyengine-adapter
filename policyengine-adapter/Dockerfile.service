@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY policyengine-adapter/requirements.txt policyengine-adapter/requirements.lock.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -c requirements.lock.txt && useradd --create-home --uid 10001 service
+COPY policyengine-adapter/LICENSE policyengine-adapter/NOTICE.md policyengine-adapter/THIRD_PARTY_NOTICES.txt ./licenses/
+COPY policyengine-adapter/app ./app
+COPY python-service-runtime/service_security.py ./service_security.py
+# COPY keeps the build context's file modes. A runner with a strict umask
+# checks out owner-only files that the service user cannot read.
+RUN chmod -R a+rX /app
+USER service
+CMD ["sh", "-c", "exec uvicorn app.main:app --host :: --port ${PORT:-8080} --workers ${UVICORN_WORKERS:-2} --timeout-worker-healthcheck 120 --timeout-keep-alive 75 --no-access-log --no-proxy-headers"]

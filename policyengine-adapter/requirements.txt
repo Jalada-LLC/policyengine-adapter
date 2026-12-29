@@ -1,0 +1,10 @@
+# Exact pins: upgrades land via Dependabot PRs gated by the contract tests,
+# never as a side effect of an unrelated rebuild.
+# Keep the SPM dependency at the reviewed compatibility version.
+policyengine-us==2.137.9
+spm-calculator==1.1.0
+# Preserve the Core pin approved by the main-branch engine/oracle CI.
+policyengine-core==3.36.1
+fastapi==0.163.1
+uvicorn==0.54.0
+pydantic==2.14.3
